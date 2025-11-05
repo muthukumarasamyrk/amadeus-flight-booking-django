@@ -3,8 +3,9 @@ from datetime import datetime
 
 
 class Booking:
-    def __init__(self, flight):
+    def __init__(self, flight, direct_flight):  # Added direct_flight parameter
         self.flight = flight
+        self.direct_flight = direct_flight  # Store direct flight preference
 
     def construct_booking(self):
         offer = {}
@@ -15,6 +16,7 @@ class Booking:
         offer['confirmed'] = self.flight['ticketingAgreement']['option']
         offer['first_name'] = self.flight['travelers'][0]['name']['firstName']
         offer['last_name'] = self.flight['travelers'][0]['name']['lastName']
+        offer['direct_flight'] = self.direct_flight  # Include direct flight preference in offer
 
         for f in self.flight['flightOffers'][0]['itineraries']:
             # Keys starting from 0 correspond to Outbound flights and the keys starting from 1 tp Return flights
@@ -47,7 +49,7 @@ class Booking:
 
 
 def get_airline_logo(carrier_code):
-    return "https://s1.apideeplink.com/images/airlines/" + carrier_code + ".png"
+    return "https://s1.apideeplink.com/images/airlines/" + carrier_code + ".jpg"
 
 
 def get_hour(date_time):
